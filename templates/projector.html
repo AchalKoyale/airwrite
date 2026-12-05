@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRWRITE — Projector Wall</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/projector.css') }}" />
+</head>
+<body>
+  <div id="projector-stage" class="projector-stage theme-blackboard">
+    <canvas id="proj-ink-canvas" width="1920" height="1080"></canvas>
+    <canvas id="proj-pointer-canvas" width="1920" height="1080"></canvas>
+
+    <!-- Auto-hiding minimal corner badge (fades out after inactivity) -->
+    <div id="proj-hud" class="proj-hud">
+      <span class="dot"></span>
+      <span>AIRWRITE Wall</span>
+      <span id="proj-slide-badge" class="slide-badge">1 / 1</span>
+      <button id="btn-proj-fullscreen" type="button" title="Toggle Fullscreen (F)">Fullscreen</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/whiteboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/projector.js') }}"></script>
+</body>
+</html>

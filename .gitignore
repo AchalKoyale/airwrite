@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/
+models/
+saved_notes/*.png
+saved_notes/*.pdf
+saved_notes/*.json
+calibration_config.json
+.vercel/
+.env

@@ -1,0 +1,5 @@
+-r requirements.txt
+opencv-python>=4.10.0
+mediapipe>=0.10.30
+screeninfo>=0.8.1
+rapidocr-onnxruntime>=1.2.0

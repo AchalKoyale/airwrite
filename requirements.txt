@@ -1,0 +1,10 @@
+Flask>=3.0.0
+Flask-SQLAlchemy>=3.1.0
+flask-sock>=0.7.0
+simple-websocket>=1.1.0
+numpy>=1.26.0
+pillow>=10.0.0
+reportlab>=4.0.0
+sympy>=1.13.0
+requests>=2.31.0
+Werkzeug>=3.0.0

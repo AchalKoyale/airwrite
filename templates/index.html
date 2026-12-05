@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRWRITE — Ultimate AI-Powered Touchless Smart Wall</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dark-saas">
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar (16 Pro Modules) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19l7-7 3 3-7 7-3-3z" />
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">AIRWRITE</div>
+          <div class="brand-sub">Ultimate Smart Wall</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-section">CORE</div>
+        <button class="nav-item active" data-view="dashboard"><span>🏠</span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="canvas"><span>✏️</span><span>Air Writing Studio</span></button>
+        <button class="nav-item" data-view="projector"><span>📽️</span><span>Projector Mode</span></button>
+
+        <div class="nav-section">AI INTELLIGENCE</div>
+        <button class="nav-item" data-view="ai"><span>🤖</span><span>AI Assistant</span></button>
+        <button class="nav-item" data-view="diagrams"><span>🔀</span><span>AI Diagram Generator</span></button>
+        <button class="nav-item" data-view="math"><span>∑</span><span>Math Solver</span></button>
+
+        <div class="nav-section">WORKSPACES</div>
+        <button class="nav-item" data-view="notes"><span>🗂️</span><span>Smart Notes</span></button>
+        <button class="nav-item" data-view="presentation"><span>📊</span><span>Presentation Mode</span></button>
+        <button class="nav-item" data-view="classroom"><span>🎓</span><span>Classroom Mode</span></button>
+        <button class="nav-item" data-view="meeting"><span>💼</span><span>Meeting Room</span></button>
+        <button class="nav-item" data-view="collab"><span>👥</span><span>Collaboration</span></button>
+        <button class="nav-item" data-view="recording"><span>⏺️</span><span>Session Recording</span></button>
+
+        <div class="nav-section">SYSTEM</div>
+        <button class="nav-item" data-view="gestures"><span>🖐️</span><span>Gesture Settings</span></button>
+        <button class="nav-item" data-view="calibration"><span>🎯</span><span>Calibration Center</span></button>
+        <button class="nav-item" data-view="profile"><span>👤</span><span>User Profile</span></button>
+        <button class="nav-item" data-view="settings"><span>⚙️</span><span>App Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-row"><span class="muted">Sync Stream</span><span id="sse-badge" class="pill pill-warn">Connecting</span></div>
+          <div class="status-row"><span class="muted">Webcam</span><span id="sidebar-cam-badge" class="pill pill-muted">Stopped</span></div>
+          <div class="status-row"><span class="muted">Projector</span><span id="sidebar-proj-badge" class="pill pill-muted">Standby</span></div>
+          <div class="status-row"><span class="muted">Account</span><span id="sidebar-user-badge" class="pill pill-muted">Guest</span></div>
+        </div>
+        <button id="btn-launch-projector-side" class="btn btn-primary btn-full">Launch Projector Wall</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="view-title" class="page-title">Dashboard</h1>
+          <span id="slide-indicator" class="slide-pill">Page 1 / 1</span>
+          <span id="rec-indicator" class="pill pill-muted hidden">REC</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-voice-toggle" class="btn btn-ghost" title="Voice Commands (Mic)">🎙️ Voice: Off</button>
+          <button id="btn-theme-toggle" class="btn btn-ghost"><span id="theme-label">Theme: Blackboard</span></button>
+          <button id="btn-export-png" class="btn btn-secondary">Save PNG</button>
+          <button id="btn-export-pdf" class="btn btn-secondary">Export PDF</button>
+          <button id="btn-launch-projector-top" class="btn btn-primary">Projector Mode</button>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="dash-hero">
+          <div>
+            <h2>AIRWRITE Command Center</h2>
+            <p class="muted">Touchless AI-powered interactive smart wall synchronized across your laptop screen and external projector.</p>
+          </div>
+          <div class="inline-row">
+            <button class="btn btn-primary" data-goto="canvas">Open Air Writing Studio</button>
+            <button class="btn btn-secondary" data-goto="calibration">Run Calibration Wizard</button>
+            <button class="btn btn-secondary" id="dash-btn-start-cam">Start Webcam Tracking</button>
+          </div>
+        </div>
+
+        <div class="dash-cards-grid">
+          <div class="panel-card glow-card">
+            <div class="panel-header"><h3>Webcam Connection</h3><span id="dash-cam-pill" class="pill pill-muted">Stopped</span></div>
+            <div class="dash-stat" id="dash-cam-fps">0.0 FPS</div>
+            <p class="muted small" id="dash-cam-detail">Built-in MediaPipe 21-landmark hand tracker ready.</p>
+          </div>
+          <div class="panel-card glow-card">
+            <div class="panel-header"><h3>Projector Display</h3><span id="dash-proj-pill" class="pill pill-muted">Checking</span></div>
+            <div class="dash-stat" id="dash-proj-monitors">1 Display</div>
+            <p class="muted small" id="dash-proj-detail">Synchronized /projector wall ready.</p>
+          </div>
+          <div class="panel-card glow-card">
+            <div class="panel-header"><h3>Current Gesture</h3><span id="dash-gesture-pill" class="pill pill-muted">IDLE</span></div>
+            <div class="dash-stat" id="dash-gesture-label">Standby</div>
+            <p class="muted small">Pinch = Draw • Open Palm = Pause • Fist = Eraser • 2 Fingers = Pointer</p>
+          </div>
+          <div class="panel-card glow-card">
+            <div class="panel-header"><h3>AI &amp; Voice Status</h3><span id="dash-ai-pill" class="pill pill-ok">Ready</span></div>
+            <div class="dash-stat" id="dash-ai-mode">SymPy + RapidOCR</div>
+            <p class="muted small" id="dash-voice-status">Mic standby • Keyboard &amp; button shortcuts active.</p>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <div class="panel-card">
+            <div class="panel-header"><h3>Quick Actions</h3></div>
+            <div class="quick-actions-grid">
+              <button class="btn btn-secondary" data-goto="math">Solve Math Equation</button>
+              <button class="btn btn-secondary" data-goto="diagrams">Generate AI Diagram</button>
+              <button class="btn btn-secondary" data-goto="collab">Join / Create Room</button>
+              <button class="btn btn-secondary" data-goto="recording">Record Session</button>
+              <button class="btn btn-secondary" data-goto="classroom">Classroom Mode</button>
+              <button class="btn btn-secondary" data-goto="meeting">Meeting Room</button>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Recent Sessions &amp; Notes</h3>
+              <button class="btn btn-xs btn-ghost" data-goto="notes">View All</button>
+            </div>
+            <div id="dash-recent-list" class="recent-list muted small">Loading recent activity…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AIR WRITING STUDIO -->
+      <section id="view-canvas" class="view">
+        <div class="canvas-workspace">
+          <div class="canvas-column">
+            <div class="toolbar">
+              <div class="tool-group">
+                <div class="color-swatches" id="color-swatches">
+                  <button class="swatch active" data-color="#38bdf8" style="background:#38bdf8" title="Cyan"></button>
+                  <button class="swatch" data-color="#f8fafc" style="background:#f8fafc" title="White"></button>
+                  <button class="swatch" data-color="#0f172a" style="background:#0f172a" title="Black"></button>
+                  <button class="swatch" data-color="#34d399" style="background:#34d399" title="Emerald"></button>
+                  <button class="swatch" data-color="#fbbf24" style="background:#fbbf24" title="Amber"></button>
+                  <button class="swatch" data-color="#fb7185" style="background:#fb7185" title="Rose"></button>
+                  <button class="swatch" data-color="#a78bfa" style="background:#a78bfa" title="Violet"></button>
+                  <input type="color" id="custom-color-picker" value="#38bdf8" title="Custom Color" />
+                </div>
+              </div>
+
+              <div class="tool-group">
+                <span class="tool-label">Size <strong id="brush-size-val">6px</strong></span>
+                <input type="range" id="brush-size-slider" min="2" max="36" value="6" />
+              </div>
+
+              <div class="tool-group">
+                <button id="btn-tool-pen" class="btn btn-tool active" data-tool="pen">Pen</button>
+                <button id="btn-tool-highlighter" class="btn btn-tool" data-tool="highlighter">Highlight</button>
+                <button id="btn-tool-line" class="btn btn-tool" data-tool="line">Line</button>
+                <button id="btn-tool-rect" class="btn btn-tool" data-tool="rectangle">Rect</button>
+                <button id="btn-tool-circle" class="btn btn-tool" data-tool="circle">Circle</button>
+                <button id="btn-tool-arrow" class="btn btn-tool" data-tool="arrow">Arrow</button>
+                <button id="btn-tool-eraser" class="btn btn-tool" data-tool="eraser">Eraser</button>
+                <button id="btn-tool-pointer" class="btn btn-tool" data-tool="pointer">Pointer</button>
+              </div>
+
+              <div class="tool-group">
+                <label class="checkbox-inline" title="Automatically correct rough shapes on stroke end">
+                  <input type="checkbox" id="chk-shape-autocorrect" />
+                  <span>Auto-Shape</span>
+                </label>
+                <button id="btn-snap-last" class="btn btn-ghost btn-xs" title="Snap last freehand stroke to shape">Snap</button>
+                <button id="btn-undo" class="btn btn-ghost">Undo</button>
+                <button id="btn-redo" class="btn btn-ghost">Redo</button>
+                <button id="btn-clear" class="btn btn-danger-ghost">Clear</button>
+              </div>
+
+              <div class="tool-group">
+                <button id="btn-prev-slide" class="btn btn-ghost" title="Previous Page">◀</button>
+                <button id="btn-next-slide" class="btn btn-ghost" title="Next Page">▶</button>
+                <button id="btn-add-slide" class="btn btn-ghost">+ Page</button>
+                <button id="btn-fullscreen-canvas" class="btn btn-ghost">⛶</button>
+              </div>
+            </div>
+
+            <div id="canvas-stage" class="canvas-stage theme-blackboard">
+              <canvas id="wb-ink-canvas" width="1920" height="1080"></canvas>
+              <canvas id="wb-pointer-canvas" width="1920" height="1080"></canvas>
+              <div id="swipe-toast" class="swipe-toast hidden"></div>
+              <div class="stage-hint">
+                Air Write with <strong>Index + Thumb Pinch</strong> • Or draw with Mouse / Touch • Press <kbd>Ctrl+Z</kbd> Undo
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Webcam, Gesture & Layers -->
+          <aside class="telemetry-panel">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Webcam Hand Tracker</h3>
+                <div class="cam-btns">
+                  <button id="btn-cam-start" class="btn btn-xs btn-primary">Start</button>
+                  <button id="btn-cam-stop" class="btn btn-xs btn-ghost">Stop</button>
+                </div>
+              </div>
+              <div class="webcam-box">
+                <img id="webcam-feed" alt="Webcam Preview" class="hidden" />
+                <div id="webcam-placeholder" class="webcam-placeholder">
+                  <div class="cam-off-icon">📷</div>
+                  <p id="webcam-status-msg">Camera stopped. Click <strong>Start</strong> for real-time tracking.</p>
+                </div>
+              </div>
+              <div class="telemetry-grid">
+                <div class="metric"><span class="metric-label">FPS</span><span id="metric-fps" class="metric-value">0.0</span></div>
+                <div class="metric"><span class="metric-label">Hand</span><span id="metric-hand" class="metric-value">None</span></div>
+                <div class="metric"><span class="metric-label">Pinch</span><span id="metric-pinch" class="metric-value">—</span></div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Gesture Detection</h3>
+                <span id="gesture-pill" class="pill pill-muted">Standby</span>
+              </div>
+              <div class="gesture-active-box">
+                <div id="gesture-icon" class="gesture-icon">🖐️</div>
+                <div>
+                  <div id="gesture-name" class="gesture-title">Standby</div>
+                  <div id="gesture-sub" class="muted small">Show hand to webcam to begin</div>
+                </div>
+              </div>
+              <div class="pinch-meter-wrap">
+                <div class="pinch-meter-label">
+                  <span>Pinch Proximity</span>
+                  <span id="pinch-thresh-label">Thresh: 0.36</span>
+                </div>
+                <div class="pinch-bar-bg"><div id="pinch-bar-fill" class="pinch-bar-fill"></div></div>
+              </div>
+              <div class="inline-row small">
+                <span class="muted">Orientation: <strong id="metric-orient">0°</strong></span>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Drawing Layers</h3>
+                <button id="btn-add-layer" class="btn btn-xs btn-secondary">+ Layer</button>
+              </div>
+              <div id="layers-list" class="layers-list"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Projector Connection</h3>
+                <span id="proj-hw-pill" class="pill pill-muted">Checking…</span>
+              </div>
+              <p id="proj-status-note" class="muted small">Detecting displays…</p>
+              <div class="status-row small-row"><span class="muted">Active Projector Windows:</span><strong id="proj-clients-count">0</strong></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3. PROJECTOR MODE -->
+      <section id="view-projector" class="view">
+        <div class="projector-setup-grid">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Connected Displays &amp; Extended Wall</h2>
+              <button id="btn-refresh-displays" class="btn btn-ghost btn-xs">Refresh Displays</button>
+            </div>
+            <p class="muted">Connect an external projector via HDMI/USB-C in Windows <strong>Extended Display</strong> mode (<kbd>Win + P</kbd> → Extend). The projector view shows only the clean canvas — zero menus or webcam previews.</p>
+            <div id="displays-list" class="displays-list"></div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>Projector Wall Controls</h2><span id="proj-setup-badge" class="pill pill-muted">0 Connected</span></div>
+            <div class="form-stack">
+              <label>Wall Canvas Theme
+                <select id="proj-theme-select" class="input-select">
+                  <option value="blackboard">Blackboard (Dark High-Contrast)</option>
+                  <option value="whiteboard">Whiteboard (Crisp Daylight)</option>
+                </select>
+              </label>
+              <label>Direct Projector URL
+                <div class="inline-row">
+                  <input type="text" id="proj-url-input" class="input-text" readonly />
+                  <button id="btn-copy-proj-url" class="btn btn-secondary">Copy</button>
+                </div>
+              </label>
+              <div class="inline-row">
+                <button id="btn-launch-proj-window" class="btn btn-primary">Launch Fullscreen Projector Window</button>
+                <a href="/projector" target="_blank" rel="noopener" class="btn btn-ghost">Open in New Tab</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. AI ASSISTANT (OCR + EXPLAIN + VOICE) -->
+      <section id="view-ai" class="view">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Handwriting OCR (Board → Text)</h2></div>
+            <p class="muted small">Converts handwritten strokes on the active canvas into editable text using RapidOCR.</p>
+            <div class="inline-row">
+              <select id="ocr-lang-select" class="input-select">
+                <option value="en">English (RapidOCR)</option>
+                <option value="hi">Hindi / Devanagari (requires Tesseract hin)</option>
+              </select>
+              <button id="btn-run-ocr" class="btn btn-primary">Recognize Board Text</button>
+            </div>
+            <textarea id="ocr-output" class="input-textarea" rows="5" placeholder="Recognized handwriting will appear here…"></textarea>
+            <div class="inline-row">
+              <button id="btn-ocr-to-math" class="btn btn-secondary">Send to Math Solver</button>
+              <button id="btn-ocr-to-explain" class="btn btn-secondary">Explain Selection</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>AI Explanation Mode</h2><span id="ai-mode-badge" class="pill pill-accent">Local + Optional Key</span></div>
+            <textarea id="explain-input" class="input-textarea" rows="3" placeholder="Enter topic, equation, or click 'Explain Board Content'…"></textarea>
+            <div class="inline-row">
+              <button id="btn-explain-text" class="btn btn-primary">Explain Topic</button>
+              <button id="btn-explain-board" class="btn btn-secondary">Explain Board Content</button>
+            </div>
+            <pre id="explain-output" class="result-box">AI explanations appear here.</pre>
+          </div>
+        </div>
+
+        <div class="panel-card mt-16">
+          <div class="panel-header">
+            <h2>Voice &amp; Command Intelligence</h2>
+            <span id="voice-status-pill" class="pill pill-muted">Mic Stopped</span>
+          </div>
+          <p class="muted small" id="voice-status-msg">Supports browser Web Speech API ("change pen color red", "clear board", "solve equation", "generate mind map for AI", "projector mode").</p>
+          <div class="inline-row">
+            <select id="voice-lang-select" class="input-select">
+              <option value="en-US">English (en-US)</option>
+              <option value="hi-IN">Hindi (hi-IN)</option>
+            </select>
+            <button id="btn-voice-start" class="btn btn-primary">Start Microphone</button>
+            <button id="btn-voice-stop" class="btn btn-ghost">Stop Microphone</button>
+          </div>
+          <div class="quick-voice-cmds">
+            <span class="muted small">Quick Command Alternatives:</span>
+            <button class="btn btn-xs btn-secondary voice-sim" data-cmd="red">Pen Red</button>
+            <button class="btn btn-xs btn-secondary voice-sim" data-cmd="increase brush size">Brush +</button>
+            <button class="btn btn-xs btn-secondary voice-sim" data-cmd="eraser">Eraser</button>
+            <button class="btn btn-xs btn-secondary voice-sim" data-cmd="save notes">Save Notes</button>
+            <button class="btn btn-xs btn-secondary voice-sim" data-cmd="solve equation">Solve Board</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. AI DIAGRAM GENERATOR & CIRCUIT ASSISTANT -->
+      <section id="view-diagrams" class="view">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-header"><h2>AI Diagram &amp; Mind Map Generator</h2></div>
+            <p class="muted small">Generates vector diagrams directly onto the synchronized Laptop + Projector whiteboard.</p>
+            <div class="form-stack">
+              <label>Diagram Type
+                <select id="diagram-type" class="input-select">
+                  <option value="flowchart">Flowchart (e.g. "Input -> Process -> AI -> Output")</option>
+                  <option value="mindmap">AI Mind Map (e.g. "Machine Learning: Data, Models, Training, Eval")</option>
+                  <option value="block_diagram">Block / Technical Diagram</option>
+                  <option value="circuit">Electronic Circuit Schematic</option>
+                </select>
+              </label>
+              <label>Topic / Prompt
+                <input type="text" id="diagram-prompt" class="input-text" placeholder="e.g. Machine Learning: Data, Features, Model, Metrics" />
+              </label>
+              <div class="inline-row">
+                <button id="btn-generate-diagram" class="btn btn-primary">Generate on Smart Wall</button>
+                <button class="btn btn-secondary" data-goto="canvas">View on Canvas</button>
+              </div>
+            </div>
+            <pre id="diagram-result" class="result-box">Generated diagram summary will appear here.</pre>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>Electronic Circuit Assistant</h2></div>
+            <p class="muted small">Quickly insert schematic templates and inspect component calculations.</p>
+            <div class="quick-actions-grid">
+              <button class="btn btn-secondary circuit-preset" data-prompt="LED current-limiting resistor circuit">LED + Resistor Circuit</button>
+              <button class="btn btn-secondary circuit-preset" data-prompt="RC low pass filter capacitor circuit">RC Filter Circuit</button>
+            </div>
+            <div id="circuit-components-box" class="result-box mt-12">Select or generate a circuit to inspect components &amp; formulas.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MATH SOLVER & SMART CALCULATOR -->
+      <section id="view-math" class="view">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-header"><h2>AI Math Solver (SymPy)</h2></div>
+            <p class="muted small">Solve equations (e.g. <code>2x + 5 = 15</code>, <code>x^2 - 5x + 6 = 0</code>), calculus (<code>diff(x^3, x)</code>, <code>integrate(x^2, x)</code>), or recognize handwriting from the board.</p>
+            <input type="text" id="math-input" class="input-text" placeholder="Enter equation or expression, e.g. x^2 - 5*x + 6 = 0" />
+            <div class="inline-row mt-12">
+              <button id="btn-solve-math" class="btn btn-primary">Solve Step-by-Step</button>
+              <button id="btn-solve-board-math" class="btn btn-secondary">OCR &amp; Solve Board</button>
+            </div>
+            <div id="math-steps-box" class="result-box mt-12">Steps and final answer will appear here.</div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>Smart Scientific Calculator</h2></div>
+            <input type="text" id="calc-display" class="input-text calc-display" placeholder="sin(pi/6) + sqrt(144)" />
+            <div class="calc-grid mt-12">
+              <button class="btn btn-secondary calc-key" data-k="7">7</button>
+              <button class="btn btn-secondary calc-key" data-k="8">8</button>
+              <button class="btn btn-secondary calc-key" data-k="9">9</button>
+              <button class="btn btn-secondary calc-key" data-k="/">÷</button>
+              <button class="btn btn-secondary calc-key" data-k="4">4</button>
+              <button class="btn btn-secondary calc-key" data-k="5">5</button>
+              <button class="btn btn-secondary calc-key" data-k="6">6</button>
+              <button class="btn btn-secondary calc-key" data-k="*">×</button>
+              <button class="btn btn-secondary calc-key" data-k="1">1</button>
+              <button class="btn btn-secondary calc-key" data-k="2">2</button>
+              <button class="btn btn-secondary calc-key" data-k="3">3</button>
+              <button class="btn btn-secondary calc-key" data-k="-">-</button>
+              <button class="btn btn-secondary calc-key" data-k="0">0</button>
+              <button class="btn btn-secondary calc-key" data-k=".">.</button>
+              <button class="btn btn-secondary calc-key" data-k="^">^</button>
+              <button class="btn btn-secondary calc-key" data-k="+">+</button>
+              <button class="btn btn-ghost calc-key" data-k="sqrt(">√</button>
+              <button class="btn btn-ghost calc-key" data-k="sin(">sin</button>
+              <button class="btn btn-ghost calc-key" data-k="cos(">cos</button>
+              <button class="btn btn-ghost calc-key" data-k="pi">π</button>
+            </div>
+            <div class="inline-row mt-12">
+              <button id="btn-calc-eval" class="btn btn-primary">Calculate (=)</button>
+              <button id="btn-calc-clear" class="btn btn-ghost">Clear</button>
+            </div>
+            <div id="calc-result" class="result-box mt-12">Ready</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SMART NOTES -->
+      <section id="view-notes" class="view">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2>Smart Notes &amp; Exports</h2>
+            <div class="inline-row">
+              <input type="text" id="save-note-title" class="input-text" placeholder="Note title (optional)" />
+              <button id="btn-save-note-bundle" class="btn btn-primary">Save Current Board</button>
+              <button id="btn-restore-autosave" class="btn btn-secondary">Restore Autosave</button>
+              <button id="btn-notes-refresh" class="btn btn-ghost">Refresh</button>
+            </div>
+          </div>
+          <div id="notes-list" class="notes-list"></div>
+        </div>
+      </section>
+
+      <!-- 8. PRESENTATION MODE -->
+      <section id="view-presentation" class="view">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2>Presentation Mode &amp; Slide Deck</h2>
+            <div class="inline-row">
+              <button id="btn-pres-toggle-view" class="btn btn-primary">Toggle Presentation Mode</button>
+              <button id="btn-pres-add-slide" class="btn btn-secondary">+ New Slide</button>
+              <button id="btn-pres-prev" class="btn btn-ghost">◀ Prev (←)</button>
+              <button id="btn-pres-next" class="btn btn-ghost">Next (→) ▶</button>
+            </div>
+          </div>
+          <p class="muted small">Navigate slides with <strong>Swipe Left / Right</strong> gestures, Two-Finger Laser Pointer, Highlighter annotations, or keyboard <kbd>←</kbd> / <kbd>→</kbd> arrows.</p>
+          <div id="slides-deck-grid" class="notes-list"></div>
+        </div>
+      </section>
+
+      <!-- 9. CLASSROOM MODE -->
+      <section id="view-classroom" class="view">
+        <div class="panel-card">
+          <div class="panel-header"><h2>Classroom Mode — Interactive Teaching Wall</h2></div>
+          <p class="muted">Optimized for live lectures: solve equations step-by-step, project blackboard/whiteboard notes onto the classroom wall, invite students into a shared room, and export multi-page PDF lesson notes.</p>
+          <div class="quick-actions-grid mt-12">
+            <button class="btn btn-primary" data-goto="canvas">Open Teaching Board</button>
+            <button class="btn btn-secondary" data-goto="math">Live Math Solving</button>
+            <button class="btn btn-secondary" data-goto="diagrams">Generate Lesson Diagram</button>
+            <button class="btn btn-secondary" data-goto="collab">Student Collaboration Room</button>
+            <button class="btn btn-secondary" id="cls-export-pdf">Export Lesson PDF</button>
+            <button class="btn btn-secondary" data-goto="projector">Project to Classroom Wall</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. MEETING ROOM -->
+      <section id="view-meeting" class="view">
+        <div class="panel-card">
+          <div class="panel-header"><h2>Office Meeting Room — Brainstorming &amp; Notes</h2></div>
+          <p class="muted">Collaborate on architecture diagrams, generate structured mind maps, annotate slides, and export meeting session bundles.</p>
+          <div class="quick-actions-grid mt-12">
+            <button class="btn btn-primary" data-goto="canvas">Open Brainstorming Board</button>
+            <button class="btn btn-secondary" id="mtg-mindmap-btn">Quick Mind Map Template</button>
+            <button class="btn btn-secondary" data-goto="collab">Team Collaboration Room</button>
+            <button class="btn btn-secondary" data-goto="recording">Record Meeting Strokes</button>
+            <button class="btn btn-secondary" id="mtg-save-bundle">Save Meeting Notes</button>
+            <button class="btn btn-secondary" id="mtg-export-pdf">Export Meeting PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. COLLABORATION WORKSPACE (REAL WEBSOCKETS) -->
+      <section id="view-collab" class="view">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Real-Time WebSocket Collaboration</h2><span id="collab-ws-pill" class="pill pill-muted">Disconnected</span></div>
+            <div class="form-stack">
+              <label>Your Display Name
+                <input type="text" id="collab-name" class="input-text" value="Host" />
+              </label>
+              <div class="inline-row">
+                <button id="btn-collab-create" class="btn btn-primary">Create Room</button>
+                <input type="text" id="collab-join-code" class="input-text" placeholder="Room Code (e.g. A1B2C3)" />
+                <button id="btn-collab-join" class="btn btn-secondary">Join Room</button>
+              </div>
+            </div>
+            <div id="collab-room-info" class="result-box mt-12">Create or join a room to collaborate over WebSockets.</div>
+            <div class="inline-row mt-12">
+              <label class="checkbox-inline"><input type="checkbox" id="collab-allow-guests" checked /><span>Allow guests to draw</span></label>
+              <button id="btn-collab-clear" class="btn btn-xs btn-danger-ghost">Clear Room Board</button>
+              <button id="btn-collab-undo" class="btn btn-xs btn-ghost">Undo Room</button>
+            </div>
+            <h4 class="mt-12">Participants</h4>
+            <div id="collab-participants" class="layers-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>Shared Room Canvas</h2><span id="collab-code-badge" class="pill pill-accent">No Room</span></div>
+            <div class="collab-canvas-wrap">
+              <canvas id="collab-canvas" width="960" height="540"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. SESSION RECORDING -->
+      <section id="view-recording" class="view">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Drawing Session Recorder</h2><span id="rec-status-pill" class="pill pill-muted">Idle</span></div>
+            <p class="muted small">Records timestamped stroke &amp; board events only (webcam footage is never recorded).</p>
+            <input type="text" id="rec-title-input" class="input-text" placeholder="Session title (optional)" />
+            <div class="inline-row mt-12">
+              <button id="btn-rec-start" class="btn btn-primary">Start Recording</button>
+              <button id="btn-rec-pause" class="btn btn-secondary">Pause</button>
+              <button id="btn-rec-resume" class="btn btn-secondary">Resume</button>
+              <button id="btn-rec-stop" class="btn btn-danger-ghost">Stop &amp; Save</button>
+            </div>
+            <div id="rec-live-info" class="result-box mt-12">Ready to record drawing timeline.</div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>Playback Timeline &amp; Saved Recordings</h2></div>
+            <div class="inline-row">
+              <button id="btn-play-rec" class="btn btn-primary btn-xs">Play</button>
+              <button id="btn-stop-play" class="btn btn-ghost btn-xs">Stop</button>
+              <input type="range" id="rec-timeline-slider" min="0" max="100" value="0" style="flex:1" />
+              <span id="rec-time-label" class="muted small">0.0s</span>
+            </div>
+            <canvas id="rec-playback-canvas" width="960" height="540" class="mt-12"></canvas>
+            <div id="recordings-list" class="notes-list mt-12"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. GESTURE SETTINGS -->
+      <section id="view-gestures" class="view">
+        <div class="panel-card">
+          <div class="panel-header"><h2>Gesture Controls &amp; Tool Shortcuts</h2><button id="btn-save-gestures" class="btn btn-primary btn-xs">Save Shortcuts</button></div>
+          <div class="two-col-grid">
+            <div>
+              <h4>Core Air-Writing Gestures</h4>
+              <ul class="gesture-legend">
+                <li><span>🤏</span> <strong>Index + Thumb Pinch</strong> — Start / Continue Drawing</li>
+                <li><span>✋</span> <strong>Open Palm</strong> — Pause Drawing</li>
+                <li><span>✊</span> <strong>Closed Fist</strong> — Eraser</li>
+                <li><span>✌️</span> <strong>Two Fingers</strong> — Laser Pointer</li>
+                <li><span>👋</span> <strong>Swipe Left / Right</strong> — Next / Previous Slide</li>
+              </ul>
+            </div>
+            <div class="form-stack">
+              <h4>Configurable Shortcut Gestures</h4>
+              <label>Three Fingers Up (Index + Middle + Ring)
+                <select id="shortcut-three-fingers" class="input-select">
+                  <option value="undo">Undo Last Stroke</option>
+                  <option value="redo">Redo Stroke</option>
+                  <option value="toggle_theme">Toggle Blackboard / Whiteboard</option>
+                  <option value="next_slide">Next Slide</option>
+                  <option value="clear">Clear Canvas</option>
+                </select>
+              </label>
+              <label>Rock Gesture (Index + Pinky Up)
+                <select id="shortcut-rock-on" class="input-select">
+                  <option value="toggle_theme">Toggle Blackboard / Whiteboard</option>
+                  <option value="undo">Undo Last Stroke</option>
+                  <option value="next_slide">Next Slide</option>
+                  <option value="clear">Clear Canvas</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. CALIBRATION CENTER -->
+      <section id="view-calibration" class="view">
+        <div class="wizard-layout">
+          <div class="panel-card wizard-controls">
+            <div class="panel-header">
+              <h2>Calibration Wizard</h2>
+              <div class="wizard-actions-top">
+                <button id="btn-cal-reset" class="btn btn-ghost btn-xs">Reset Defaults</button>
+                <button id="btn-cal-save" class="btn btn-primary btn-xs">Save Settings</button>
+              </div>
+            </div>
+            <div class="wizard-step">
+              <div class="step-num">1 &amp; 2</div>
+              <div class="step-body">
+                <h4>Select &amp; Preview Webcam</h4>
+                <div class="inline-row">
+                  <select id="cal-camera-select" class="input-select"></select>
+                  <button id="btn-cal-refresh-cams" class="btn btn-ghost">Scan</button>
+                  <button id="btn-cal-start-cam" class="btn btn-primary">Preview</button>
+                </div>
+                <label class="checkbox-row"><input type="checkbox" id="cal-mirror-x" checked /><span>Mirror webcam horizontally</span></label>
+              </div>
+            </div>
+            <div class="wizard-step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h4>Select Target Display</h4>
+                <div class="inline-row">
+                  <select id="cal-display-target" class="input-select">
+                    <option value="projector">External Projector / Extended Display</option>
+                    <option value="laptop">Laptop Screen</option>
+                  </select>
+                  <select id="cal-monitor-select" class="input-select"></select>
+                </div>
+              </div>
+            </div>
+            <div class="wizard-step">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <h4>Configure Drawing Area (ROI &amp; Perspective)</h4>
+                <div class="roi-grid">
+                  <label>Left <span id="roi-xmin-val">12%</span><input type="range" id="roi-xmin" min="0" max="45" value="12" /></label>
+                  <label>Right <span id="roi-xmax-val">88%</span><input type="range" id="roi-xmax" min="55" max="100" value="88" /></label>
+                  <label>Top <span id="roi-ymin-val">12%</span><input type="range" id="roi-ymin" min="0" max="45" value="12" /></label>
+                  <label>Bottom <span id="roi-ymax-val">88%</span><input type="range" id="roi-ymax" min="55" max="100" value="88" /></label>
+                </div>
+                <label class="checkbox-row"><input type="checkbox" id="cal-perspective-enabled" /><span>Enable 4-Point OpenCV Perspective Mapping</span></label>
+              </div>
+            </div>
+            <div class="wizard-step">
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <h4>Sensitivity &amp; Smoothing</h4>
+                <div class="roi-grid">
+                  <label>Pinch Sensitivity <span id="cal-sens-val">1.00x</span><input type="range" id="cal-sensitivity" min="40" max="200" value="100" /></label>
+                  <label>Jitter Smoothing <span id="cal-smooth-val">65%</span><input type="range" id="cal-smoothing" min="0" max="100" value="65" /></label>
+                </div>
+              </div>
+            </div>
+            <div class="wizard-step">
+              <div class="step-num">6 &amp; 7</div>
+              <div class="step-body">
+                <h4>Test Finger Movement &amp; Save</h4>
+                <div class="inline-row">
+                  <button id="btn-cal-save-main" class="btn btn-primary">Save Calibration Settings</button>
+                  <span id="cal-save-msg" class="muted small"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-preview-col">
+            <div class="panel-card">
+              <div class="panel-header"><h3>Calibration Preview &amp; Corner Alignment</h3></div>
+              <div class="cal-preview-stage" id="cal-preview-stage">
+                <img id="cal-webcam-feed" alt="Calibration Webcam Preview" class="hidden" />
+                <div id="cal-webcam-placeholder" class="webcam-placeholder"><p>Click <strong>Preview</strong> to view camera &amp; alignment box</p></div>
+                <canvas id="cal-overlay-canvas" width="640" height="360"></canvas>
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-header"><h3>Live Mapped Finger Test Pad</h3><button id="btn-cal-clear-test" class="btn btn-xs btn-ghost">Clear Pad</button></div>
+              <canvas id="cal-test-pad" width="640" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. USER PROFILE -->
+      <section id="view-profile" class="view">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-header"><h2>Account &amp; Profile</h2></div>
+            <div id="profile-signed-in" class="hidden">
+              <p>Signed in as <strong id="prof-name"></strong> (<span id="prof-role"></span>)</p>
+              <p class="muted small" id="prof-email"></p>
+              <button id="btn-logout" class="btn btn-danger-ghost">Log Out</button>
+            </div>
+            <div id="profile-auth-forms" class="form-stack">
+              <h4>Sign In</h4>
+              <input type="text" id="login-ident" class="input-text" placeholder="Username or email" />
+              <input type="password" id="login-pass" class="input-text" placeholder="Password" />
+              <button id="btn-login" class="btn btn-primary">Sign In</button>
+              <hr class="divider" />
+              <h4>Create Account</h4>
+              <input type="text" id="reg-username" class="input-text" placeholder="Username" />
+              <input type="email" id="reg-email" class="input-text" placeholder="Email" />
+              <input type="password" id="reg-pass" class="input-text" placeholder="Password (min 6 chars)" />
+              <select id="reg-role" class="input-select">
+                <option value="creator">Creator</option>
+                <option value="teacher">Teacher (Classroom)</option>
+                <option value="student">Student</option>
+                <option value="presenter">Presenter (Office)</option>
+              </select>
+              <button id="btn-register" class="btn btn-secondary">Register</button>
+              <div id="auth-msg" class="muted small"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. APPLICATION SETTINGS -->
+      <section id="view-settings" class="view">
+        <div class="panel-card" style="max-width: 720px;">
+          <div class="panel-header"><h2>Application Settings &amp; AI Configuration</h2></div>
+          <div class="form-stack">
+            <label>Default Workspace Mode
+              <select id="set-workspace-mode" class="input-select">
+                <option value="studio">Air Writing Studio</option>
+                <option value="classroom">Classroom Mode</option>
+                <option value="office">Office Meeting Room</option>
+              </select>
+            </label>
+            <label class="checkbox-inline"><input type="checkbox" id="set-autosave" checked /><span>Enable automatic canvas snapshot autosave</span></label>
+            <label>AI Assistant Provider (Local engine works offline; external LLM requires your own key)
+              <select id="set-ai-provider" class="input-select">
+                <option value="local">Local SymPy &amp; STEM Engine (No Key Needed)</option>
+                <option value="openai">OpenAI (requires API key)</option>
+                <option value="gemini">Google Gemini (requires API key)</option>
+              </select>
+            </label>
+            <label>Optional Runtime API Key (kept in memory only or set env AIRWRITE_AI_API_KEY)
+              <input type="password" id="set-ai-key" class="input-text" placeholder="Optional API key — never hardcoded" />
+            </label>
+            <div class="inline-row">
+              <button id="btn-save-app-settings" class="btn btn-primary">Save Settings</button>
+              <span id="settings-save-msg" class="muted small"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/whiteboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/gestures.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
